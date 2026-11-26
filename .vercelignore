@@ -1,0 +1,5 @@
+tools/
+dist/
+audio/sfx/
+README.md
+.gitignore
