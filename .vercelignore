@@ -3,3 +3,5 @@ dist/
 audio/sfx/
 README.md
 .gitignore
+.env*
+.vercel/
