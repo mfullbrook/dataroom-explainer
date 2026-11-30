@@ -188,7 +188,7 @@
 
     // "one less unknown"
     const ol = lineOf(root, "", { x: 168, y: 160, fs: 100 }); ol.span.className = "disp";
-    const o1 = h(ol.span, "", null, "one less ", "span"), o2 = h(ol.span, "serif", { c: C.pink, fs: 124, letterSpacing: "-0.01em" }, "unknown.", "span");
+    const o1 = h(ol.span, "", null, "one less ", "span"), o2 = h(ol.span, "lite", { c: C.pink, fs: 124, letterSpacing: "-0.01em" }, "unknown.", "span");
     const co1 = DR.chars(o1), co2 = DR.chars(o2);
     gsap.set([...co1, ...co2], { yPercent: 170 });
     DR.rise(co1, w("one", 2) - 0.04, { stagger: 0.02 });
@@ -202,7 +202,7 @@
     tl.to(cam, { s: 0.94, duration: 4, ease: "sine.out" }, w("it") - 0.05);
     const slow = h(root, "abs disp", { x: 150, y: 290, fs: 176 }, "slow,");
     const careful = h(root, "abs disp", { y: 290, fs: 176 }, "careful,");
-    const exp = h(root, "abs serif", { x: 150, y: 470, fs: 220, lineHeight: 1, paddingRight: "20px",
+    const exp = h(root, "abs lite", { x: 150, y: 470, fs: 220, lineHeight: 1, paddingRight: "20px",
       backgroundImage: "linear-gradient(100deg, #FF8A2A 0%, #FFC43D 40%, #FFF6D8 50%, #FFC43D 60%, #FF8A2A 100%)", backgroundSize: "300% 100%", backgroundPosition: "100% 0",
       webkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", transformOrigin: "0 60%" }, "expensive");
     const work = h(root, "abs disp", { y: 492, fs: 176, transformOrigin: "40% 60%" }, "work.");
@@ -477,7 +477,7 @@
     const tN = w("nobody");
     tl.to(avs, { autoAlpha: 1, scale: 1, duration: 0.45, ease: "back.out(2.6)", stagger: { each: 0.09, from: "random" } }, tN);
     DR.cue("pop", tN, 0.22);
-    const q1 = h(root, "abs serif", { x: 0, y: 420, w: 1920, textAlign: "center", fs: 150, overflow: "hidden", lineHeight: 1.15 });
+    const q1 = h(root, "abs lite", { x: 0, y: 420, w: 1920, textAlign: "center", fs: 150, overflow: "hidden", lineHeight: 1.15 });
     const q1w = ["who", "opens", "it?"].map((t) => h(q1, "", { display: "inline-block", padding: "0 .1em" }, t, "span"));
     q1w[2].innerHTML = 'it<span style="color:#FF3D8A">?</span>';
     gsap.set(q1w, { yPercent: 170 });
@@ -494,11 +494,12 @@
     copyEls.forEach((ce, i) => tl.to(ce.c, { keyframes: [{ skewX: 14, x: "+=10", duration: 0.04 }, { skewX: -10, x: "-=18", duration: 0.04 }, { skewX: 0, x: "+=8", duration: 0.05 }] }, tG + hash(i + 2) * 0.2));
     tl.to(DR.FX, { keyframes: [{ grainBoost: 0.16, duration: 0.05 }, { grainBoost: 0, duration: 0.5 }] }, tG);
     DR.cue("glitch", tG, 0.32);
-    const q2 = h(root, "abs serif", { x: 0, y: 420, w: 1920, textAlign: "center", fs: 170, overflow: "hidden", lineHeight: 1.15 });
+    const q2 = h(root, "abs lite", { x: 0, y: 420, w: 1920, textAlign: "center", fs: 170, overflow: "hidden", lineHeight: 1.15 });
     const q2s = h(q2, "", { display: "inline-block" }, 'current<span style="color:#FF3D8A">?</span>', "span");
     gsap.set(q2s, { yPercent: 170 });
     tl.to(q2s, { yPercent: 0, duration: 0.6, ease: "expo.out" }, w("current") - 0.08);
     tl.to(q2s, { keyframes: [{ x: 8, duration: 0.03 }, { x: -6, duration: 0.03 }, { x: 0, duration: 0.03 }] }, w("current") + 0.35);
+    tl.to(q2s, { keyframes: [{ x: -10, skewX: -8, duration: 0.03 }, { x: 6, skewX: 6, duration: 0.03 }, { x: 0, skewX: 0, duration: 0.04 }] }, w("current") + 1.25);
 
     // hand-off: the copies arrange into the spread of dashboards that opens scene 3
     const tH2 = END - 2.7;
@@ -544,7 +545,7 @@
     const ONE = [2, 4, 9, 11];
     ONE.forEach((ci, j) => {
       const k = cards[ci], t0 = w("for") + 0.1 + j * 0.55;
-      const q = h(depth, "abs", { x: k.s.x + k.s.w - 34, y: k.s.y - 26, w: 60, h: 60, r: 30, bg: C.cyan, display: "grid", placeItems: "center", fs: 34, fontWeight: 800, c: "#07061A", fontFamily: "var(--f-display)", z: 3 }, "?");
+      const q = h(depth, "abs", { x: k.s.x + k.s.w - 34, y: k.s.y - 26, w: 60, h: 60, r: 30, bg: C.cyan, display: "grid", placeItems: "center", fs: 34, fontWeight: 700, c: "#07061A", fontFamily: "var(--f-display)", z: 3 }, "?");
       const ok = h(depth, "abs", { x: k.s.x + k.s.w - 34, y: k.s.y - 26, w: 60, h: 60, r: 30, bg: C.lime, display: "grid", placeItems: "center", z: 3 },
         `<svg width="30" height="30" viewBox="0 0 30 30" style="position:static"><path d="M7 15.5l5 5 11-12" fill="none" stroke="#07061A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
       DR.pop(q, t0, { ease: "back.out(3)" });
@@ -613,7 +614,7 @@
 
     // the four needs dock around the stack
     const front = { x: 960 + 30 - (CW * SC2) / 2, y: 540 + 30 - (CH * SC2) / 2, w: CW * SC2, h: CH * SC2 };
-    const MW = 380, MH = 104;
+    const MW = 470, MH = 104;
     const icons = {
       owner: `<circle cx="24" cy="17" r="9" fill="#07061A"/><path d="M8 40c2-9 9-13 16-13s14 4 16 13" fill="#07061A"/>`,
       fresh: `<g class="spin" fill="none" stroke="#07061A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M38 20a15 15 0 0 0-27-5"/><path d="M10 6v9h9"/><path d="M10 28a15 15 0 0 0 27 5"/><path d="M38 42v-9h-9"/></g>`,
@@ -621,10 +622,10 @@
       audit: `<circle cx="21" cy="21" r="11" fill="none" stroke="#07061A" stroke-width="4.5"/><path d="M29 29l10 10" stroke="#07061A" stroke-width="5" stroke-linecap="round"/>`,
     };
     const MODS = [
-      { txt: "An owner", ic: "owner", col: C.cyan, x: 170, y: 190, from: [-560, -120], t: w("owner") + 0.05, corner: [front.x, front.y], port: [170 + MW, 190 + MH / 2] },
-      { txt: "Up to date", ic: "fresh", col: C.lime, x: 1920 - 170 - MW, y: 190, from: [560, -120], t: w("data") - 0.25, corner: [front.x + front.w, front.y], port: [1920 - 170 - MW, 190 + MH / 2] },
-      { txt: "Controlled access", ic: "lock", col: C.amber, x: 170, y: 1080 - 190 - MH, from: [-560, 120], t: w("access") + 0.05, corner: [front.x, front.y + front.h], port: [170 + MW, 1080 - 190 - MH / 2] },
-      { txt: "Auditable", ic: "audit", col: C.pink, x: 1920 - 170 - MW, y: 1080 - 190 - MH, from: [560, 120], t: w("record") + 0.05, corner: [front.x + front.w, front.y + front.h], port: [1920 - 170 - MW, 1080 - 190 - MH / 2] },
+      { txt: "An owner", ic: "owner", col: C.cyan, x: 120, y: 190, from: [-560, -120], t: w("owner") + 0.05, corner: [front.x, front.y], port: [120 + MW, 190 + MH / 2] },
+      { txt: "Up to date", ic: "fresh", col: C.lime, x: 1920 - 120 - MW, y: 190, from: [560, -120], t: w("data") - 0.25, corner: [front.x + front.w, front.y], port: [1920 - 120 - MW, 190 + MH / 2] },
+      { txt: "Controlled access", ic: "lock", col: C.amber, x: 120, y: 1080 - 190 - MH, from: [-560, 120], t: w("access") + 0.05, corner: [front.x, front.y + front.h], port: [120 + MW, 1080 - 190 - MH / 2] },
+      { txt: "Auditable", ic: "audit", col: C.pink, x: 1920 - 120 - MW, y: 1080 - 190 - MH, from: [560, 120], t: w("record") + 0.05, corner: [front.x + front.w, front.y + front.h], port: [1920 - 120 - MW, 1080 - 190 - MH / 2] },
     ];
     const portT = w("what") ;
     const conns = [];
@@ -640,7 +641,7 @@
       conns.push(cn);
       const mod = h(root, "abs", { x: m.x, y: m.y, w: MW, h: MH, r: 22, z: 8, bg: "linear-gradient(170deg, #241F66, #14113F)", boxShadow: `inset 0 0 0 2px ${m.col}, 0 0 50px -12px ${m.col}, 0 30px 50px -20px rgba(0,0,0,.8)`, display: "flex", alignItems: "center", gap: "20px", padding: "0 26px 0 22px" });
       const ib = h(mod, "", { w: 62, h: 62, r: 18, bg: m.col, display: "grid", placeItems: "center", flex: "none" }, `<svg width="48" height="48" viewBox="0 0 48 48" style="position:static;overflow:visible">${icons[m.ic]}</svg>`);
-      h(mod, "", { fontFamily: "var(--f-display)", fontWeight: 700, fs: 36, letterSpacing: "-0.02em", whiteSpace: "nowrap" }, m.txt);
+      h(mod, "", { fontFamily: "var(--f-display)", fontWeight: 650, fs: 34, letterSpacing: "-0.02em", whiteSpace: "nowrap" }, m.txt);
       gsap.set(mod, { x: m.from[0], y: m.from[1], autoAlpha: 0, rotate: m.from[0] > 0 ? 14 : -14, scale: 0.8 });
       const tl0 = m.t - 0.55;
       tl.to(mod, { autoAlpha: 1, duration: 0.15 }, tl0);

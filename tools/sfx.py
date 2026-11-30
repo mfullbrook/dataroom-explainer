@@ -21,6 +21,6 @@ for n in names:
         data=json.dumps({"text": text, "duration_seconds": dur, "prompt_influence": 0.6, "model_id": "eleven_text_to_sound_v2"}).encode(),
         headers={"xi-api-key": KEY, "Content-Type": "application/json"})
     try:
-        with urllib.request.urlopen(req, timeout=180) as r: (ROOT/f"audio/sfx/{n}.mp3").write_bytes(r.read()); print(n, "ok")
+        with urllib.request.urlopen(req, timeout=180) as r: (ROOT/f"media/sfx/{n}.mp3").write_bytes(r.read()); print(n, "ok")
     except urllib.error.HTTPError as e:
         print(n, "HTTP", e.code, e.read().decode()[:300]); sys.exit(1)

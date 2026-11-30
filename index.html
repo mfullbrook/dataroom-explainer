@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Geist:wght@100..900&family=Geist+Mono:wght@400..700&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=Geist+Mono:wght@400..700&display=swap">
 <style>
 /* Layout: one cinematic player (stage is a fixed 1920x1080 world scaled to fit), chapter rail and live transcript beneath. Single dark look. */
 :root {
@@ -17,14 +17,13 @@
   --violet: #7B61FF; --pink: #FF3D8A; --tang: #FF8A2A; --amber: #FFC43D; --cyan: #29E3FF; --lime: #C6FF3A;
   --paper: #EEEBFF; --paper-line: #CFC9F4;
   --grad: linear-gradient(100deg, #7B61FF 0%, #C04DFF 35%, #FF3D8A 62%, #FF8A2A 100%);
-  --f-display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
-  --f-ui: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-display: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+  --f-ui: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
   --f-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --f-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
 }
 * { box-sizing: border-box; }
 html, body { background: var(--void); color: var(--text); }
-body { margin: 0; font: 400 15px/1.55 var(--f-ui); -webkit-font-smoothing: antialiased;
+body { margin: 0; font: 400 15px/1.55 var(--f-ui); -webkit-font-smoothing: antialiased; font-optical-sizing: auto;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
@@ -32,10 +31,9 @@ button { font: inherit; color: inherit; }
 /* ---------- page ---------- */
 .app { max-width: 1480px; margin: 0 auto; display: grid; gap: 28px; }
 .masthead { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 22px; }
-.brand { font: 700 22px/1 var(--f-display); letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
-.brand b { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 700; }
-.brand .mark { width: 22px; height: 22px; border-radius: 6px; border: 2.5px solid var(--violet); position: relative; box-shadow: 0 0 18px -2px var(--violet); }
-.brand .mark::after { content: ""; position: absolute; left: 4px; bottom: 4px; width: 7px; height: 7px; border-radius: 2px; background: var(--tang); box-shadow: 0 0 10px var(--tang); }
+.brand { font: 650 22px/1 var(--f-display); letter-spacing: -0.025em; display: flex; align-items: center; gap: 10px; color: var(--text); }
+.brand .mark { width: 22px; height: 22px; border-radius: 6px; border: 2.5px solid currentColor; position: relative; }
+.brand .mark::after { content: ""; position: absolute; left: 4px; bottom: 4px; width: 7px; height: 7px; border-radius: 2px; background: currentColor; }
 .masthead .meta { font: 500 12px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); display: flex; gap: 18px; flex-wrap: wrap; }
 .masthead .meta span::before { content: "●"; color: var(--lime); margin-right: 8px; font-size: 9px; vertical-align: 2px; }
 
@@ -142,7 +140,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- chapters rail ---------- */
 .section-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 6px 0 14px; }
-.section-h h2 { margin: 0; font: 700 26px/1.1 var(--f-display); letter-spacing: -0.02em; text-wrap: balance; }
+.section-h h2 { margin: 0; font: 700 26px/1.1 var(--f-display); letter-spacing: -0.025em; text-wrap: balance; }
 .section-h p { margin: 0; font: 500 12px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
 .chapters ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .chapters li button { width: 100%; height: 100%; text-align: left; border: 0; cursor: pointer; padding: 16px 16px 18px; border-radius: 14px; position: relative; overflow: hidden;
@@ -183,10 +181,9 @@ button { font: inherit; color: inherit; }
 #stage { font-family: var(--f-ui); color: var(--text); }
 #stage .abs { position: absolute; }
 #stage .mono { font: 500 20px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); white-space: nowrap; }
-#stage .disp { font-family: var(--f-display); font-weight: 800; letter-spacing: -0.04em; line-height: .92; white-space: nowrap; }
-#stage .serif { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+#stage .disp { font-family: var(--f-display); font-weight: 700; letter-spacing: -0.03em; line-height: .95; white-space: nowrap; }
+#stage .lite { font-family: var(--f-display); font-weight: 300; letter-spacing: -0.03em; }
 #stage .ch, #stage .wd { display: inline-block; }
-#stage .grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 #stage .chip { position: absolute; display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px 10px 14px; border-radius: 999px; white-space: nowrap;
   font: 600 18px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; background: rgba(14,12,44,.92); box-shadow: inset 0 0 0 1.5px currentColor, 0 10px 30px -8px currentColor; }
 #stage .chip::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; box-shadow: 0 0 10px currentColor; }
@@ -209,8 +206,8 @@ button { font: inherit; color: inherit; }
 <!--body-start-->
 <div class="app">
   <header class="masthead">
-    <div class="brand"><span class="mark" aria-hidden="true"></span><span>dataroom<b>.ai</b></span></div>
-    <div class="meta"><span>An early idea</span>Explainer · 2:55 · 8 chapters</div>
+    <div class="brand"><span class="mark" aria-hidden="true"></span><span>dataroom.ai</span></div>
+    <div class="meta"><span>An early idea</span>Explainer · <i id="m-dur" style="font-style:normal">3:11</i> · 8 chapters</div>
   </header>
 
   <section class="player" aria-label="Explainer player">
@@ -248,7 +245,7 @@ button { font: inherit; color: inherit; }
             <button class="ib" id="b-mute" aria-label="Mute (M)"><svg viewBox="0 0 24 24"><path id="vol-path" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>
             <input type="range" id="vol" min="0" max="1" step="0.01" value="1" aria-label="Volume">
           </div>
-          <div class="time"><b id="t-now">0:00</b> / <span id="t-dur">2:55</span></div>
+          <div class="time"><b id="t-now">0:00</b> / <span id="t-dur">3:11</span></div>
           <button class="chap" id="b-chap" aria-label="Chapters"><span class="n" id="chap-n">01</span><span class="tt" id="chap-t">Spreadsheets under control</span></button>
           <div class="sp"></div>
           <button class="ib speed" id="b-speed" aria-label="Playback speed">1×</button>
@@ -300,6 +297,7 @@ button { font: inherit; color: inherit; }
 <script src="js/core.js"></script>
 <script src="js/s1-3.js"></script>
 <script src="js/room.js"></script>
+<script src="js/logos.js"></script>
 <script src="js/s4-8.js"></script>
 <script src="js/player.js"></script>
 <!--body-end-->

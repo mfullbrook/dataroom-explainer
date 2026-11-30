@@ -1,0 +1,242 @@
+[
+  {
+    "id": "w0",
+    "text": "Data",
+    "start": 0.16,
+    "end": 0.4
+  },
+  {
+    "id": "w1",
+    "text": "room",
+    "start": 0.48,
+    "end": 0.88
+  },
+  {
+    "id": "w2",
+    "text": "is",
+    "start": 0.88,
+    "end": 1.04
+  },
+  {
+    "id": "w3",
+    "text": "an",
+    "start": 1.04,
+    "end": 1.2
+  },
+  {
+    "id": "w4",
+    "text": "idea",
+    "start": 1.2,
+    "end": 1.52
+  },
+  {
+    "id": "w5",
+    "text": "for",
+    "start": 1.52,
+    "end": 1.68
+  },
+  {
+    "id": "w6",
+    "text": "those",
+    "start": 1.68,
+    "end": 2
+  },
+  {
+    "id": "w7",
+    "text": "reports.",
+    "start": 2,
+    "end": 2.96
+  },
+  {
+    "id": "w8",
+    "text": "You",
+    "start": 2.96,
+    "end": 3.2
+  },
+  {
+    "id": "w9",
+    "text": "build",
+    "start": 3.2,
+    "end": 3.6
+  },
+  {
+    "id": "w10",
+    "text": "them",
+    "start": 3.6,
+    "end": 3.84
+  },
+  {
+    "id": "w11",
+    "text": "the",
+    "start": 3.84,
+    "end": 4
+  },
+  {
+    "id": "w12",
+    "text": "same",
+    "start": 4,
+    "end": 4.4
+  },
+  {
+    "id": "w13",
+    "text": "way,",
+    "start": 4.4,
+    "end": 4.88
+  },
+  {
+    "id": "w14",
+    "text": "by",
+    "start": 4.88,
+    "end": 5.12
+  },
+  {
+    "id": "w15",
+    "text": "describing",
+    "start": 5.12,
+    "end": 5.76
+  },
+  {
+    "id": "w16",
+    "text": "what",
+    "start": 5.76,
+    "end": 5.92
+  },
+  {
+    "id": "w17",
+    "text": "you",
+    "start": 5.92,
+    "end": 6.08
+  },
+  {
+    "id": "w18",
+    "text": "need",
+    "start": 6.08,
+    "end": 6.32
+  },
+  {
+    "id": "w19",
+    "text": "and",
+    "start": 6.4,
+    "end": 6.64
+  },
+  {
+    "id": "w20",
+    "text": "refining",
+    "start": 6.64,
+    "end": 7.28
+  },
+  {
+    "id": "w21",
+    "text": "it",
+    "start": 7.28,
+    "end": 7.44
+  },
+  {
+    "id": "w22",
+    "text": "in",
+    "start": 7.44,
+    "end": 7.68
+  },
+  {
+    "id": "w23",
+    "text": "conversation.",
+    "start": 7.68,
+    "end": 9.04
+  },
+  {
+    "id": "w24",
+    "text": "The",
+    "start": 9.04,
+    "end": 9.36
+  },
+  {
+    "id": "w25",
+    "text": "work",
+    "start": 9.36,
+    "end": 9.68
+  },
+  {
+    "id": "w26",
+    "text": "happens",
+    "start": 9.68,
+    "end": 10.32
+  },
+  {
+    "id": "w27",
+    "text": "inside",
+    "start": 10.32,
+    "end": 10.8
+  },
+  {
+    "id": "w28",
+    "text": "a",
+    "start": 10.8,
+    "end": 11.04
+  },
+  {
+    "id": "w29",
+    "text": "room,",
+    "start": 11.04,
+    "end": 11.68
+  },
+  {
+    "id": "w30",
+    "text": "a",
+    "start": 11.68,
+    "end": 11.84
+  },
+  {
+    "id": "w31",
+    "text": "governed",
+    "start": 11.84,
+    "end": 12.56
+  },
+  {
+    "id": "w32",
+    "text": "space",
+    "start": 12.56,
+    "end": 12.96
+  },
+  {
+    "id": "w33",
+    "text": "with",
+    "start": 12.96,
+    "end": 13.12
+  },
+  {
+    "id": "w34",
+    "text": "its",
+    "start": 13.12,
+    "end": 13.28
+  },
+  {
+    "id": "w35",
+    "text": "own",
+    "start": 13.28,
+    "end": 13.6
+  },
+  {
+    "id": "w36",
+    "text": "data,",
+    "start": 13.6,
+    "end": 14.16
+  },
+  {
+    "id": "w37",
+    "text": "code,",
+    "start": 14.16,
+    "end": 14.64
+  },
+  {
+    "id": "w38",
+    "text": "and",
+    "start": 14.64,
+    "end": 14.96
+  },
+  {
+    "id": "w39",
+    "text": "history.",
+    "start": 14.96,
+    "end": 15.6
+  }
+]

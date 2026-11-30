@@ -1,6 +1,6 @@
 tools/
 dist/
-audio/sfx/
+media/
 README.md
 .gitignore
 .env*

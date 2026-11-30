@@ -140,10 +140,10 @@
       side: "linear-gradient(to bottom, rgba(120,240,255,.55), rgba(41,227,255,.12))", sideL: "linear-gradient(to right, rgba(120,240,255,.5), rgba(41,227,255,.1))", sideR: "linear-gradient(to left, rgba(120,240,255,.5), rgba(41,227,255,.1))" });
     R.code = h(R.sbx.g, "abs", { x: 0, y: 0, w: B.w, h: B.h, r: 10, bg: "rgba(7,6,26,.92)", boxShadow: "inset 0 0 0 1.5px rgba(41,227,255,.55)" });
     gsap.set(R.code, { z: 1 });
-    const CODE = [["rows", " = room.read()"], ["by_month", " = rows.group(\"month\")"], ["trend", " = by_month.total()"], ["gaps", " = trend.missing()"], ["summary", " = describe(trend, gaps)"], ["return", " summary"]];
+    const CODE = [["import", " duckdb, polars as pl"], ["t", " = duckdb.sql(query).arrow()"], ["df", " = pl.from_arrow(t)"], ["g", " = df.group_by(\"month\")"], ["stats", " = g.agg(pl.all().sum())"], ["return", " stats"]];
     R.codeLines = CODE.map(([a, b], i) => {
       const ln = h(R.code, "abs", { x: 16, y: 44 + i * 30, w: B.w - 32, h: 24, overflow: "hidden" });
-      h(ln, "", { font: "500 15px/24px var(--f-mono)", whiteSpace: "nowrap", c: "#C9C4F0" }, `<span style="color:${i === 5 ? "#FF3D8A" : "#29E3FF"}">${a}</span>${b.replace(/"([^"]*)"/, '<span style="color:#FFC43D">"$1"</span>')}`);
+      h(ln, "", { font: "500 14px/24px var(--f-mono)", whiteSpace: "nowrap", c: "#C9C4F0" }, `<span style="color:${i === 0 || i === 5 ? "#FF3D8A" : "#29E3FF"}">${a}</span>${b.replace(/"([^"]*)"/, '<span style="color:#FFC43D">"$1"</span>')}`);
       return ln;
     });
     R.codeHead = h(R.code, "abs mono", { x: 16, y: 14, fs: 14, c: "#29E3FF", letterSpacing: ".2em" }, "PYTHON");

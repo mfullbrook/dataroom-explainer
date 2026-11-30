@@ -1,0 +1,380 @@
+[
+  {
+    "id": "w0",
+    "text": "On",
+    "start": 0,
+    "end": 0.16
+  },
+  {
+    "id": "w1",
+    "text": "the",
+    "start": 0.16,
+    "end": 0.24
+  },
+  {
+    "id": "w2",
+    "text": "schedule",
+    "start": 0.24,
+    "end": 0.8
+  },
+  {
+    "id": "w3",
+    "text": "the",
+    "start": 0.8,
+    "end": 0.88
+  },
+  {
+    "id": "w4",
+    "text": "owner",
+    "start": 0.88,
+    "end": 1.36
+  },
+  {
+    "id": "w5",
+    "text": "sets,",
+    "start": 1.36,
+    "end": 1.92
+  },
+  {
+    "id": "w6",
+    "text": "the",
+    "start": 1.92,
+    "end": 2.08
+  },
+  {
+    "id": "w7",
+    "text": "room",
+    "start": 2.08,
+    "end": 2.56
+  },
+  {
+    "id": "w8",
+    "text": "reruns",
+    "start": 2.56,
+    "end": 3.2
+  },
+  {
+    "id": "w9",
+    "text": "the",
+    "start": 3.2,
+    "end": 3.28
+  },
+  {
+    "id": "w10",
+    "text": "same",
+    "start": 3.28,
+    "end": 3.6
+  },
+  {
+    "id": "w11",
+    "text": "queries",
+    "start": 3.6,
+    "end": 4.16
+  },
+  {
+    "id": "w12",
+    "text": "and",
+    "start": 4.16,
+    "end": 4.4
+  },
+  {
+    "id": "w13",
+    "text": "code,",
+    "start": 4.4,
+    "end": 4.88
+  },
+  {
+    "id": "w14",
+    "text": "so",
+    "start": 4.88,
+    "end": 5.2
+  },
+  {
+    "id": "w15",
+    "text": "the",
+    "start": 5.2,
+    "end": 5.28
+  },
+  {
+    "id": "w16",
+    "text": "page",
+    "start": 5.28,
+    "end": 5.68
+  },
+  {
+    "id": "w17",
+    "text": "stays",
+    "start": 5.68,
+    "end": 6.08
+  },
+  {
+    "id": "w18",
+    "text": "current.",
+    "start": 6.08,
+    "end": 7.04
+  },
+  {
+    "id": "w19",
+    "text": "Every",
+    "start": 7.04,
+    "end": 7.44
+  },
+  {
+    "id": "w20",
+    "text": "prompt,",
+    "start": 7.44,
+    "end": 8.16
+  },
+  {
+    "id": "w21",
+    "text": "run,",
+    "start": 8.16,
+    "end": 8.8
+  },
+  {
+    "id": "w22",
+    "text": "sign",
+    "start": 8.8,
+    "end": 9.04
+  },
+  {
+    "id": "w23",
+    "text": "off,",
+    "start": 9.12,
+    "end": 9.44
+  },
+  {
+    "id": "w24",
+    "text": "and",
+    "start": 9.44,
+    "end": 9.68
+  },
+  {
+    "id": "w25",
+    "text": "view",
+    "start": 9.68,
+    "end": 10.08
+  },
+  {
+    "id": "w26",
+    "text": "is",
+    "start": 10.08,
+    "end": 10.32
+  },
+  {
+    "id": "w27",
+    "text": "recorded,",
+    "start": 10.32,
+    "end": 11.12
+  },
+  {
+    "id": "w28",
+    "text": "so",
+    "start": 11.12,
+    "end": 11.36
+  },
+  {
+    "id": "w29",
+    "text": "each",
+    "start": 11.36,
+    "end": 11.6
+  },
+  {
+    "id": "w30",
+    "text": "room",
+    "start": 11.6,
+    "end": 12
+  },
+  {
+    "id": "w31",
+    "text": "can",
+    "start": 12,
+    "end": 12.16
+  },
+  {
+    "id": "w32",
+    "text": "be",
+    "start": 12.16,
+    "end": 12.32
+  },
+  {
+    "id": "w33",
+    "text": "audited",
+    "start": 12.32,
+    "end": 12.96
+  },
+  {
+    "id": "w34",
+    "text": "and",
+    "start": 12.96,
+    "end": 13.12
+  },
+  {
+    "id": "w35",
+    "text": "reproduced.",
+    "start": 13.12,
+    "end": 14.32
+  },
+  {
+    "id": "w36",
+    "text": "Data",
+    "start": 14.32,
+    "end": 14.72
+  },
+  {
+    "id": "w37",
+    "text": "room",
+    "start": 14.8,
+    "end": 15.2
+  },
+  {
+    "id": "w38",
+    "text": "is",
+    "start": 15.2,
+    "end": 15.36
+  },
+  {
+    "id": "w39",
+    "text": "an",
+    "start": 15.36,
+    "end": 15.52
+  },
+  {
+    "id": "w40",
+    "text": "early",
+    "start": 15.52,
+    "end": 16
+  },
+  {
+    "id": "w41",
+    "text": "idea.",
+    "start": 16,
+    "end": 16.72
+  },
+  {
+    "id": "w42",
+    "text": "If",
+    "start": 16.72,
+    "end": 16.96
+  },
+  {
+    "id": "w43",
+    "text": "you",
+    "start": 16.96,
+    "end": 17.2
+  },
+  {
+    "id": "w44",
+    "text": "build",
+    "start": 17.2,
+    "end": 17.52
+  },
+  {
+    "id": "w45",
+    "text": "reports",
+    "start": 17.52,
+    "end": 18
+  },
+  {
+    "id": "w46",
+    "text": "like",
+    "start": 18,
+    "end": 18.16
+  },
+  {
+    "id": "w47",
+    "text": "these",
+    "start": 18.16,
+    "end": 18.48
+  },
+  {
+    "id": "w48",
+    "text": "today,",
+    "start": 18.48,
+    "end": 19.12
+  },
+  {
+    "id": "w49",
+    "text": "tell",
+    "start": 19.12,
+    "end": 19.44
+  },
+  {
+    "id": "w50",
+    "text": "us",
+    "start": 19.44,
+    "end": 19.6
+  },
+  {
+    "id": "w51",
+    "text": "where",
+    "start": 19.6,
+    "end": 19.84
+  },
+  {
+    "id": "w52",
+    "text": "it",
+    "start": 19.84,
+    "end": 20
+  },
+  {
+    "id": "w53",
+    "text": "would",
+    "start": 20,
+    "end": 20.16
+  },
+  {
+    "id": "w54",
+    "text": "help",
+    "start": 20.16,
+    "end": 20.56
+  },
+  {
+    "id": "w55",
+    "text": "and",
+    "start": 20.56,
+    "end": 20.8
+  },
+  {
+    "id": "w56",
+    "text": "where",
+    "start": 20.8,
+    "end": 21.12
+  },
+  {
+    "id": "w57",
+    "text": "it",
+    "start": 21.12,
+    "end": 21.28
+  },
+  {
+    "id": "w58",
+    "text": "would",
+    "start": 21.28,
+    "end": 21.44
+  },
+  {
+    "id": "w59",
+    "text": "get",
+    "start": 21.44,
+    "end": 21.6
+  },
+  {
+    "id": "w60",
+    "text": "in",
+    "start": 21.6,
+    "end": 21.84
+  },
+  {
+    "id": "w61",
+    "text": "your",
+    "start": 21.84,
+    "end": 22.08
+  },
+  {
+    "id": "w62",
+    "text": "way.",
+    "start": 22.08,
+    "end": 22.48
+  }
+]

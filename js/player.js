@@ -277,11 +277,11 @@
 
   /* ---------- boot ---------- */
   async function start() {
-    const faces = ['800 120px "Bricolage Grotesque"', '600 60px "Bricolage Grotesque"', '400 80px "Instrument Serif"', 'italic 400 80px "Instrument Serif"', '500 20px "Geist Mono"', '700 20px "Geist Mono"', '500 20px "Geist"', '600 20px "Geist"'];
+    const faces = ['700 120px "Inter"', '600 60px "Inter"', '300 120px "Inter"', '500 20px "Inter"', '600 20px "Inter"', '500 20px "Geist Mono"', '700 20px "Geist Mono"'];
     try { await Promise.race([Promise.all(faces.map((f) => document.fonts.load(f))), new Promise((r) => setTimeout(r, 3500))]); await document.fonts.ready; } catch (e) {}
     fit();
     DR.boot();
-    $("t-dur").textContent = fmt(Math.round(TOTAL));
+    $("t-dur").textContent = fmt(Math.round(TOTAL)); if ($("m-dur")) $("m-dur").textContent = fmt(Math.round(TOTAL));
     let t0 = 0;
     const m = /^#(?:ch-(\d)|t-(\d+(?:-\d+)?))$/.exec(location.hash);
     if (m) t0 = m[1] ? D.scenes[Math.max(0, Math.min(7, +m[1] - 1))].start : parseFloat(m[2].replace("-", "."));

@@ -85,11 +85,10 @@
     DR.cue("riser", T - 0.25, 0.32);
 
     // "Data Room is an idea for those reports." — the name arrives, then tucks onto the wall
-    const title = h(world, "abs disp", { y: 36, fs: 172, transformStyle: "preserve-3d", transformOrigin: "0 0", letterSpacing: "-0.045em" }, "dataroom.ai");
+    const title = h(world, "abs disp", { y: 36, fs: 172, c: C.text, transformStyle: "preserve-3d", transformOrigin: "0 0", letterSpacing: "-0.035em" }, "dataroom.ai");
     const tc = DR.chars(title);
     DR.layout.push(() => {
       const tw = title.offsetWidth, left0 = 960 - tw / 2; title.style.left = left0 + "px";
-      DR.gradChars(tc);
       const k = 0.27;
       tl.to(title, { x: FL.x - left0, y: 118 - 36, scale: k, duration: 0.85, ease: "expo.inOut" }, w("reports") - 0.05);
     });
@@ -132,7 +131,7 @@
     tl.to(R.br, { autoAlpha: 0, duration: 0.6, ease: "power2.inOut" }, tWk);
     camTo(w("happens") - 0.1, 1.6, { rx: 54, rz: -32, s: 0.76, fx: 960, fy: 560 });
     // the name moves from the floor to stand above the back wall once the walls are up
-    const tag = R.bb(`<span style="font:800 46px/1 var(--f-display);letter-spacing:-0.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:4px">dataroom.ai</span>`, { x: FL.x + 6, y: FL.y, z: G.WH + 14 }, { ax: 0, origin: "0% 100%" });
+    const tag = R.bb(`<span style="font:700 46px/1 var(--f-display);letter-spacing:-0.03em;color:#F4F2FF;padding-right:4px">dataroom.ai</span>`, { x: FL.x + 6, y: FL.y, z: G.WH + 14 }, { ax: 0, origin: "0% 100%" });
     gsap.set(tag.inner, { autoAlpha: 0, y: 30 });
     tl.to(title, { autoAlpha: 0, duration: 0.3 }, w("inside"));
     tl.to(tag.inner, { autoAlpha: 1, y: 0, duration: 0.5, ease: "back.out(2)" }, w("inside") + 0.25);
@@ -324,12 +323,12 @@
     camTo(tX + 0.4, 1.6, { fx: 1000, fy: 560, s: 0.95, rx: 28, rz: 0 });
   }
 
-  /* ================= SCENE 6: python next to the data ================= */
+  /* ================= SCENE 6: python next to the data, libraries, scale, a closed network, reasoning ================= */
   function S6() {
     const T = S(6), w = (x, k) => W(6, x, k);
-    const B = G.SBX, SC = [B.x + B.w / 2, B.y + B.h / 2];
+    const B = G.SBX, SC = [B.x + B.w / 2, B.y + B.h / 2], ST = G.STORE, STC = [ST.x + ST.w / 2, ST.y + ST.h / 2];
     DR.mood(T, 1.5, [{ r: 41, g: 140, b: 255, a: 0.26 }, { r: 123, g: 97, b: 255, a: 0.22 }, { r: 41, g: 227, b: 255, a: 0.16 }]);
-    camTo(T, 1.4, { fx: 1180, fy: 650, s: 1.12, rx: 36, rz: 6 });
+    camTo(T, 1.4, { fx: 1060, fy: 660, s: 1.22, rx: 34, rz: 4 });
     // "The AI writes Python": code tokens fly from the conversation into the sandbox
     ["def", "for", "( )", "[ ]", "sum", "{ }", "="].forEach((tok, i) => {
       flyer(`<div style="padding:9px 14px;border-radius:10px;background:rgba(7,6,26,.9);box-shadow:inset 0 0 0 2px #29E3FF,0 0 20px rgba(41,227,255,.6);font:700 20px/1 var(--f-mono);color:#29E3FF">${tok}</div>`, {},
@@ -338,7 +337,7 @@
     DR.cue("swish", w("writes"), 0.2);
     const tC = w("analysis") - 0.1;
     tl.to(R.codeHead, { autoAlpha: 1, duration: 0.3 }, tC - 0.2);
-    tl.to(R.codeLines, { width: B.w - 32, duration: 0.32, ease: "steps(16)", stagger: 0.24 }, tC);
+    tl.to(R.codeLines, { width: B.w - 32, duration: 0.32, ease: "steps(16)", stagger: 0.2 }, tC);
     DR.cue("typing", tC, 0.2);
     // "the code runs inside the room": the sandbox seals
     const tS = w("runs");
@@ -350,91 +349,204 @@
     tl.to(shim, { x: B.w + 160, duration: 0.6, ease: "power2.inOut" }, w("room") - 0.1);
     R.ripple(SC[0], SC[1], w("room"), C.cyan, 420);
     DR.cue("latch", w("room") - 0.05, 0.36);
+    // "next to the data": it reads straight from the store beside it
+    stream({ n: 14, size: 13, col: C.tang, from: [STC[0], STC[1], ST.H + 10], to: [SC[0], SC[1], B.H - 10], lift: 80, period: 0.9, t0: w("next") - 0.1, t1: w("sandbox") + 0.1 });
+    DR.cue("shimmer", w("next"), 0.14);
 
-    // "It can read the room's data"
-    stream({ n: 14, size: 13, col: C.tang, from: [G.STORE.x + G.STORE.w / 2, G.STORE.y + G.STORE.h / 2, G.STORE.H + 10], to: [SC[0], SC[1], B.H - 10], lift: 80, period: 0.9, t0: w("read") - 0.1, t1: w("reach") + 0.4 });
-    DR.cue("shimmer", w("read"), 0.14);
+    // "The sandbox comes ready with common analytics libraries": a shelf opens above it and fills, one tile per name
+    camTo(w("sandbox") - 0.4, 1.3, { fx: 1020, fy: 560, s: 1.0, rx: 26, rz: 0 });
+    const LIBS = window.DR_LIBS, LW = 100, LG = 20, PW = 6 * LW + 5 * LG + 60, PA = { x: 1040, y: 430, z: 210, s: 1 };
+    const logo = (L, px) => `<svg width="${px}" height="${px}" viewBox="${L.vb}" style="position:static;overflow:visible"><path d="${L.d}" fill="#F4F2FF"/></svg>`;
+    const tileCss = "border-radius:24px;display:grid;place-items:center;background:linear-gradient(160deg,#30298F,#17134A);box-shadow:inset 0 0 0 2px rgba(41,227,255,.85),0 0 30px -6px rgba(41,227,255,.8)";
+    const panel = R.bb(`<div style="width:${PW}px;padding:22px 30px 24px;border-radius:28px;background:linear-gradient(170deg,#26206E,#100D34);box-shadow:inset 0 0 0 2px rgba(41,227,255,.5),0 0 60px -14px rgba(41,227,255,.55),0 40px 60px -30px rgba(0,0,0,.9)">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px"><span style="font:600 17px/1 var(--f-mono);letter-spacing:.16em;color:#29E3FF">ANALYTICS LIBRARIES</span><span style="font:600 15px/1 var(--f-mono);letter-spacing:.14em;color:#9892C9">PRE-INSTALLED</span></div>
+        <div style="display:flex;gap:${LG}px">${LIBS.map((L) => `<div style="width:${LW}px;display:grid;justify-items:center;gap:12px">
+          <div style="position:relative;width:${LW}px;height:${LW}px;border-radius:24px;border:2px dashed rgba(152,146,201,.38)"><div class="tl" style="position:absolute;inset:-2px;${tileCss};opacity:0;visibility:hidden">${logo(L, 58)}</div></div>
+          <div class="nm" style="font:600 19px/1 var(--f-ui);letter-spacing:-.01em;color:#F4F2FF;opacity:0;visibility:hidden">${L.name}</div></div>`).join("")}</div></div>`, PA, { ay: -50, origin: "50% 50%" });
+    bbPop(panel, w("analytics") - 0.15, { from: 0.5 });
+    DR.cue("swish", w("analytics") - 0.15, 0.14);
+    const ptiles = [...panel.inner.querySelectorAll(".tl")], pnames = [...panel.inner.querySelectorAll(".nm")];
+    const FACE = { x: B.x + 21, y: B.y + B.h, z: 43, step: 44 };          // badge row on the sandbox's front panel
+    LIBS.forEach((L, i) => {
+      const slot = [PA.x - PW / 2 + 30 + LW / 2 + i * (LW + LG), PA.y + 2, PA.z];
+      const t = w(L.id) - 0.42;
+      // out of the sandbox and into its slot
+      const a = { x: SC[0] + (i - 2.5) * 22, y: SC[1], z: B.H, s: 0.3 };
+      const f = R.bb(`<div style="width:${LW}px;height:${LW}px;${tileCss}">${logo(L, 58)}</div>`, a, { ay: -50, origin: "50% 50%" });
+      gsap.set(f.inner, { autoAlpha: 0 });
+      tl.to(f.inner, { autoAlpha: 1, duration: 0.06, ease: "none" }, t);
+      tl.to(a, { x: slot[0], y: slot[1], duration: 0.42, ease: "power3.out" }, t);
+      tl.to(a, { keyframes: [{ z: slot[2] + 160, duration: 0.22, ease: "power2.out" }, { z: slot[2] + 4, duration: 0.2, ease: "power2.in" }] }, t);
+      tl.to(a, { s: 1, duration: 0.42, ease: "power2.out" }, t);
+      tl.set(f.inner, { autoAlpha: 0 }, t + 0.42);
+      tl.set(ptiles[i], { autoAlpha: 1 }, t + 0.42);
+      tl.to(ptiles[i], { keyframes: [{ scaleX: 1.16, scaleY: 0.84, duration: 0.07 }, { scaleX: 1, scaleY: 1, duration: 0.5, ease: "elastic.out(1, 0.4)" }] }, t + 0.42);
+      tl.to(pnames[i], { autoAlpha: 1, duration: 0.2 }, t + 0.42);
+      tl.fromTo(pnames[i], { y: 12 }, { y: 0, duration: 0.35, ease: "back.out(2)", immediateRender: false }, t + 0.42);
+      DR.cue("pop", t + 0.42, 0.12);
+      // back down: each tile drops onto the sandbox's front panel as a badge
+      const td = w("dask") + 0.75 + i * 0.07;
+      const b2 = { x: slot[0], y: slot[1], z: slot[2] + 4, s: 1 };
+      const g = R.bb(`<div style="width:${LW}px;height:${LW}px;${tileCss}">${logo(L, 58)}</div>`, b2, { ay: -50, origin: "50% 50%" });
+      gsap.set(g.inner, { autoAlpha: 0 });
+      tl.set(g.inner, { autoAlpha: 1 }, td); tl.set(ptiles[i], { autoAlpha: 0 }, td);
+      tl.to(b2, { x: FACE.x + 17 + i * FACE.step, y: FACE.y, z: FACE.z, s: 0.34, duration: 0.55, ease: "power3.in" }, td);
+      tl.set(g.inner, { autoAlpha: 0 }, td + 0.55);
+      const bd = h(R.sbx.f.front, "abs", { x: 4 + i * FACE.step, y: 26, w: 34, h: 34, r: 9, bg: "#0E0C2C", display: "grid", placeItems: "center", boxShadow: "0 0 0 1.5px rgba(41,227,255,.9), 0 0 14px rgba(41,227,255,.55)" }, logo(L, 20));
+      gsap.set(bd, { autoAlpha: 0, scale: 1.6 });
+      tl.to(bd, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "back.out(3)" }, td + 0.53);
+    });
+    tl.to(pnames, { autoAlpha: 0, duration: 0.2 }, w("dask") + 0.7);
+    bbOut(panel, w("dask") + 1.05, 0.35);
+    DR.cue("swish", w("dask") + 0.75, 0.14); DR.cue("latch", w("dask") + 1.3, 0.24);
 
-    // "and reach a short list of approved internal services"
-    camTo(w("and", 2) - 0.15, 1.3, { fx: 1390, fy: 650, s: 1.04, rx: 32, rz: 10 });
+    // "So the code can work through gigabytes of data": the full store pours into the sandbox
+    const tG = w("gigabytes");
+    camTo(w("so") - 0.1, 1.4, { fx: 880, fy: 590, s: 1.0, rx: 30, rz: -3 });
+    stream({ n: 30, size: 12, col: C.tang, from: [STC[0], STC[1], ST.H + 10], to: [SC[0], SC[1], B.H - 10], lift: 90, period: 0.55, t0: w("work") - 0.1, t1: w("window") + 0.5 });
+    const gb = R.chipBB("GIGABYTES", C.tang, { x: STC[0], y: ST.y - 6, z: 190 });
+    bbPop(gb, tG - 0.05);
+    tl.to(R.slots.map((s) => s.el), { keyframes: [{ scale: 0.82, duration: 0.1 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }], stagger: 0.04 }, tG - 0.1);
+    tl.to(R.store.f.top, { keyframes: [{ boxShadow: "inset 0 0 0 5px #FFE1A0, inset 0 0 80px rgba(255,170,90,.7), 0 0 120px rgba(255,138,42,1)", duration: 0.15 }, { boxShadow: "inset 0 0 0 3px #FF8A2A, inset 0 0 40px rgba(255,138,42,.35), 0 0 50px -6px rgba(255,138,42,.6)", duration: 0.9 }] }, tG);
+    tl.to(R.runBar, { autoAlpha: 1, duration: 0.15 }, w("work") - 0.05);
+    for (let k = 1; k < 12; k++) tl.to(R.runBar, { y: (k % 6) * 30, duration: 0.12, ease: "power2.out" }, w("work") + k * 0.26);
+    DR.cue("shimmer", tG - 0.1, 0.14); DR.cue("scan", w("work"), 0.14);
+
+    // "far more than an AI could ever hold in its context window": a small window fills and overflows
+    const cwA = { x: 646, y: 560, z: 230, s: 1 };
+    const cw = R.bb(`<div class="cw" style="width:260px;padding:16px 18px 18px;border-radius:18px;background:#0E0C2C;box-shadow:inset 0 0 0 2px #29E3FF,0 0 40px -8px rgba(41,227,255,.8)">
+        <div style="display:flex;align-items:center;justify-content:space-between"><span style="font:600 15px/1 var(--f-mono);letter-spacing:.14em;color:#29E3FF">CONTEXT WINDOW</span>
+        <span class="full" style="padding:5px 8px;border-radius:6px;background:#FF3D8A;color:#fff;font:700 12px/1 var(--f-mono);letter-spacing:.1em;opacity:0;visibility:hidden">FULL</span></div>
+        <div style="position:relative;margin-top:14px;height:26px;border-radius:7px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1.5px rgba(170,160,255,.35);overflow:hidden">
+          <div class="fill" style="position:absolute;left:0;top:0;bottom:0;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#FFC43D,#FF8A2A)"></div></div></div>`, cwA);
+    bbPop(cw, w("AI", 2) - 0.1);
+    const cwBox = cw.inner.querySelector(".cw"), fill = cw.inner.querySelector(".fill"), full = cw.inner.querySelector(".full");
+    const tH = w("hold");
+    for (let i = 0; i < 12; i++) {
+      const t0 = tH - 0.35 + i * 0.07, over = i >= 5;
+      const dx = (hash(i + 40) - 0.5) * 120;
+      flyer(`<div style="width:26px;height:26px;border-radius:6px;background:linear-gradient(150deg,#FFC43D,#FF8A2A);box-shadow:0 0 16px rgba(255,138,42,.9)"></div>`, {},
+        [STC[0] + (hash(i) - 0.5) * 160, STC[1], ST.H + 20], over ? [cwA.x + dx * 2.6, cwA.y + 120 + hash(i + 7) * 90, 0] : [cwA.x - 60 + i * 30, cwA.y + 10, cwA.z - 10], t0, over ? 0.95 : 0.5, over ? 260 : 120, over ? { ease: "power1.in" } : {});
+    }
+    tl.to(fill, { scaleX: 1, duration: 0.5, ease: "power2.in" }, tH - 0.05);
+    tl.to(fill, { background: "linear-gradient(90deg,#FF7AB0,#FF3D8A)", duration: 0.2 }, w("context") - 0.1);
+    tl.to(cwBox, { boxShadow: "inset 0 0 0 2px #FF3D8A, 0 0 44px -6px rgba(255,61,138,.95)", duration: 0.2 }, w("context") - 0.1);
+    tl.to(full, { autoAlpha: 1, duration: 0.1 }, w("context"));
+    tl.fromTo(full, { scale: 0.4 }, { scale: 1, duration: 0.35, ease: "back.out(3)", immediateRender: false }, w("context"));
+    tl.to(cw.inner, { keyframes: [{ x: 7, duration: 0.04 }, { x: -6, duration: 0.04 }, { x: 4, duration: 0.04 }, { x: 0, duration: 0.05 }] }, w("context") + 0.02);
+    DR.cue("swish", tH - 0.3, 0.16); DR.cue("glitch", w("context"), 0.1);
+    bbOut(cw, w("only") - 0.3); bbOut(gb, w("only") - 0.3);
+    tl.to(R.runBar, { autoAlpha: 0, duration: 0.3 }, w("only") - 0.3);
+
+    // "And it can only reach a short list of approved internal services": two lines out, others stop at the firewall
+    camTo(w("and", 3) - 0.25, 1.3, { fx: 1400, fy: 660, s: 0.94, rx: 32, rz: 16 });
     const fw = h(R.walls[1].i, "abs", { x: 0, y: 360, w: "100%", h: 290, op: 0, bg: "repeating-linear-gradient(45deg, rgba(41,227,255,.85) 0 14px, rgba(123,97,255,.85) 14px 28px)" });
-    tl.to(fw, { autoAlpha: 1, duration: 0.4 }, w("reach"));
+    tl.to(fw, { autoAlpha: 1, duration: 0.4 }, w("reach") - 0.1);
     const lblF = R.chipBB("FIREWALL", C.cyan, { x: G.FL.x + G.FL.w, y: 700, z: 120 });
-    bbPop(lblF, w("short"));
-    const NODE = [[1680, 598], [1680, 802]];
-    const nodes = NODE.map(([x, y], i) => R.bb(`<svg width="96" height="104" viewBox="0 0 96 104" style="position:static"><path d="M48 4 L90 28 L90 76 L48 100 L6 76 L6 28 Z" fill="#14113F" stroke="#29E3FF" stroke-width="5"/><circle cx="48" cy="52" r="14" fill="#29E3FF"/></svg>`, { x, y, z: 0 }));
-    nodes.forEach((n, i) => bbPop(n, w("approved") + i * 0.12));
-    const lblS = R.chipBB("APPROVED SERVICES", C.text, { x: 1680, y: 598, z: 150 });
+    bbPop(lblF, w("reach"));
+    const hex = (col, fill2) => `<svg width="96" height="104" viewBox="0 0 96 104" style="position:static"><path d="M48 4 L90 28 L90 76 L48 100 L6 76 L6 28 Z" fill="#14113F" stroke="${col}" stroke-width="5"/><circle cx="48" cy="52" r="14" fill="${fill2}"/></svg>`;
+    const NODE = [[1690, 598], [1690, 802]], OTHER = [[1690, 392], [1690, 1006]];
+    const nodes = NODE.map(([x, y]) => R.bb(hex("#29E3FF", "#29E3FF"), { x, y, z: 0 }));
+    const others = OTHER.map(([x, y]) => R.bb(hex("#5D5893", "#3A3478"), { x, y, z: 0 }));
+    others.forEach((n, i) => bbPop(n, w("short") + i * 0.1));
+    nodes.forEach((n, i) => bbPop(n, w("approved") - 0.1 + i * 0.12));
+    const lblS = R.chipBB("APPROVED SERVICES", C.text, { x: 1790, y: 700, z: 10 }, { ax: 0, ay: -50, origin: "0% 50%" });
     bbPop(lblS, w("internal"));
-    const sA = pathIn(R.lines, `M${B.x + B.w} 650 C 1520 650 1580 598 1680 598`, { fill: "none", stroke: C.cyan, "stroke-width": 5, "stroke-linecap": "round", pathLength: 1 });
-    const sB = pathIn(R.lines, `M${B.x + B.w} 790 C 1520 790 1580 802 1680 802`, { fill: "none", stroke: C.cyan, "stroke-width": 5, "stroke-linecap": "round", pathLength: 1 });
-    DR.draw([sA, sB], w("approved") + 0.1, 0.6, "power2.out", 0.12);
-    const pulses = [sA, sB].map((p) => { const q = pathIn(R.lines, p.getAttribute("d"), { fill: "none", stroke: "#fff", "stroke-width": 9, "stroke-linecap": "round", pathLength: 1, "stroke-dasharray": "0.05 0.95", "stroke-dashoffset": 1, autoAlpha: 0 }); return q; });
-    pulses.forEach((q, i) => { tl.to(q, { autoAlpha: 1, duration: 0.1 }, w("services") + i * 0.2); tl.fromTo(q, { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.9, ease: "none", repeat: 3, immediateRender: false }, w("services") + i * 0.2); tl.to(q, { autoAlpha: 0, duration: 0.2 }, w("services") + i * 0.2 + 3.5); });
+    const sA = pathIn(R.lines, `M${B.x + B.w} 650 C 1520 650 1580 598 1690 598`, { fill: "none", stroke: C.cyan, "stroke-width": 5, "stroke-linecap": "round", pathLength: 1 });
+    const sB = pathIn(R.lines, `M${B.x + B.w} 790 C 1520 790 1580 802 1690 802`, { fill: "none", stroke: C.cyan, "stroke-width": 5, "stroke-linecap": "round", pathLength: 1 });
+    DR.draw([sA, sB], w("approved"), 0.6, "power2.out", 0.12);
+    const pulses = [sA, sB].map((p) => pathIn(R.lines, p.getAttribute("d"), { fill: "none", stroke: "#fff", "stroke-width": 9, "stroke-linecap": "round", pathLength: 1, "stroke-dasharray": "0.05 0.95", "stroke-dashoffset": 1, autoAlpha: 0 }));
+    const tP = w("internal");
+    pulses.forEach((q, i) => { tl.to(q, { autoAlpha: 1, duration: 0.1 }, tP + i * 0.2); tl.fromTo(q, { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.9, ease: "none", repeat: 2, immediateRender: false }, tP + i * 0.2); tl.to(q, { autoAlpha: 0, duration: 0.2 }, tP + i * 0.2 + 2.6); });
     const checks = [650, 790].map((y) => R.bb(`<div style="width:40px;height:40px;border-radius:50%;background:#C6FF3A;display:grid;place-items:center;box-shadow:0 0 20px rgba(198,255,58,.7)"><svg width="24" height="24" viewBox="0 0 24 24" style="position:static"><path d="M5 12.5l4.5 4.5 9.5-10" fill="none" stroke="#07061A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`, { x: G.FL.x + G.FL.w, y, z: 26 }, { ay: -50, origin: "50% 50%" }));
-    checks.forEach((c, i) => bbPop(c, w("approved") + 0.45 + i * 0.12));
-    DR.cue("scan", w("approved"), 0.16); DR.cue("tick", w("approved") + 0.47, 0.22);
+    checks.forEach((c, i) => bbPop(c, w("approved") + 0.4 + i * 0.12));
+    DR.cue("scan", w("approved"), 0.14); DR.cue("tick", w("approved") + 0.42, 0.2);
+    // the others: a request leaves the sandbox, hits the firewall and stops; the route beyond stays faint and unused
+    const HIT = [[1450, 470], [1450, 850]];
+    const beyond = [`M1450 470 C 1540 430 1610 398 1690 392`, `M1450 850 C 1540 920 1610 990 1690 1006`];
+    const xs = HIT.map(([x, y], i) => {
+      const ghost = pathIn(R.lines, beyond[i], { fill: "none", stroke: "#5D5893", "stroke-width": 4, "stroke-dasharray": "0.02 0.03", "stroke-linecap": "round", pathLength: 1, autoAlpha: 0 });
+      tl.to(ghost, { autoAlpha: 0.75, duration: 0.4 }, w("short") + i * 0.1);
+      const tA = w("services") - 0.45 + i * 0.4;
+      flyer(`<div style="width:24px;height:24px;border-radius:50%;background:#FF3D8A;box-shadow:0 0 18px #FF3D8A,0 0 0 5px rgba(255,61,138,.25)"></div>`, {},
+        [SC[0] + 40, SC[1] + (i ? 60 : -60), B.H + 10], [x - 6, y, 40], tA, 0.5, 70, { ease: "power2.in" });
+      const xb = R.bb(`<div style="width:46px;height:46px;border-radius:50%;background:#FF3D8A;display:grid;place-items:center;box-shadow:0 0 26px rgba(255,61,138,.8)"><svg width="22" height="22" viewBox="0 0 22 22" style="position:static"><path d="M5 5l12 12M17 5L5 17" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></div>`, { x, y, z: 40 }, { ay: -50, origin: "50% 50%" });
+      bbPop(xb, tA + 0.48, { ease: "back.out(3)" });
+      R.ripple(x, y, tA + 0.48, C.pink, 150);
+      tl.to(fw, { keyframes: [{ filter: "brightness(1.8)", duration: 0.06 }, { filter: "brightness(1)", duration: 0.4 }] }, tA + 0.48);
+      DR.cue("blocked", tA + 0.48, 0.16);
+      return { xb, ghost };
+    });
 
-    // "and nothing else"
-    const tN = w("nothing");
-    const bad = pathIn(R.lines, `M1400 612 C 1436 560 1446 490 1450 430`, { fill: "none", stroke: C.pink, "stroke-width": 5, "stroke-dasharray": "0.03 0.025", "stroke-linecap": "round", pathLength: 1, autoAlpha: 0 });
-    const badD = pathIn(R.lines, `M1400 612 C 1436 560 1446 490 1450 430`, { fill: "none", stroke: C.pink, "stroke-width": 5, "stroke-linecap": "round", pathLength: 1 });
-    gsap.set(badD, { strokeDasharray: 1, strokeDashoffset: 1 });
-    tl.to(badD, { strokeDashoffset: 0, duration: 0.32, ease: "power2.in" }, tN - 0.12);
-    const tHit = tN + 0.2;
-    const x = R.bb(`<div style="width:70px;height:70px;border-radius:50%;background:#FF3D8A;display:grid;place-items:center;box-shadow:0 0 40px rgba(255,61,138,.9)"><svg width="34" height="34" viewBox="0 0 34 34" style="position:static"><path d="M8 8l18 18M26 8L8 26" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/></svg></div>`, { x: 1450, y: 430, z: 30 }, { ay: -50, origin: "50% 50%" });
-    bbPop(x, tHit, { ease: "back.out(3)" });
-    R.ripple(1450, 430, tHit, C.pink, 260);
-    DR.shake(tHit, 10, 0.45); DR.cue("blocked", tHit, 0.45); DR.cue("impact", tHit, 0.22);
-    const ne = h(ui, "abs disp", { x: 0, y: 96, w: 1920, textAlign: "center", fs: 140, c: C.pink, letterSpacing: "-0.03em" }, "nothing else.");
-    const nec = DR.chars(ne);
-    gsap.set(nec, { autoAlpha: 0, scale: 2.6 });
-    tl.to(nec, { autoAlpha: 1, duration: 0.04, stagger: 0.035, ease: "none" }, tN - 0.06);
-    tl.to(nec, { scale: 1, duration: 0.2, ease: "power4.in", stagger: 0.035 }, tN - 0.06);
-    tl.to(nec, { y: -60, autoAlpha: 0, duration: 0.35, ease: "power2.in", stagger: 0.015 }, w("code", 2) - 0.45);
-    tl.to(badD, { autoAlpha: 0.25, duration: 0.6 }, w("code", 2) - 0.2);
+    // "The AI then reasons over the results, step by step, to arrive at a conclusion": a reasoning trace in the chat
+    const tR = w("AI", 3) - 0.3;
+    camTo(tR, 1.5, { fx: 760, fy: 590, s: 1.5, rx: 16, rz: -3 });
+    [lblF, lblS, ...nodes, ...others, ...checks, ...xs.map((x) => x.xb)].forEach((b) => bbOut(b, tR - 0.1));
+    tl.to([sA, sB, fw, ...xs.map((x) => x.ghost)], { autoAlpha: 0, duration: 0.5 }, tR - 0.1);
+    flyer(`<div style="display:flex;align-items:center;gap:10px;height:46px;padding:0 18px 0 14px;border-radius:23px;background:#0E0C2C;box-shadow:inset 0 0 0 2px #29E3FF,0 0 30px rgba(41,227,255,.6);font:700 16px/1 var(--f-mono);letter-spacing:.12em;color:#29E3FF"><span style="width:12px;height:12px;border-radius:50%;background:#29E3FF;box-shadow:0 0 10px #29E3FF"></span>RESULTS</div>`, {},
+      [SC[0], SC[1], 90], [G.CHAT.x + G.CHAT.w / 2, G.CHAT.y + 300, 60], tR + 0.05, 0.6, 160, { s0: 0.7, s1: 1 });
+    DR.cue("swish", tR + 0.05, 0.14);
+    // a reasoning panel rises out of the conversation: three steps, then a conclusion
+    const RA = { x: G.CHAT.x + G.CHAT.w / 2, y: G.CHAT.y + 300, z: 30, s: 0.3 };
+    const rp = R.bb("", RA, { ay: -50, origin: "50% 50%" });
+    const RW = 540, RH = 484;
+    const rz = h(rp.inner, "", { position: "relative", w: RW, h: RH, r: 28, bg: "linear-gradient(170deg, #26206E, #100D34)", boxShadow: "inset 0 0 0 2px rgba(41,227,255,.5), 0 0 60px -14px rgba(41,227,255,.55), 0 40px 60px -30px rgba(0,0,0,.9)", whiteSpace: "nowrap" });
+    gsap.set(rp.inner, { autoAlpha: 0 });
+    const tRp = w("reasons") - 0.3;
+    tl.to(rp.inner, { autoAlpha: 1, duration: 0.1, ease: "none" }, tRp);
+    tl.to(RA, { x: 720, y: 598, z: 240, s: 1, duration: 0.75, ease: "expo.out" }, tRp);
+    camTo(tR, 1.5, { fx: 720, fy: 520, s: 1.05, rx: 18, rz: -2 });
+    DR.cue("swish", tRp, 0.16);
+    const head = h(rz, "abs mono", { x: 30, y: 30, fs: 17, c: "#29E3FF", letterSpacing: ".2em" }, "REASONING");
+    const dots = [0, 1, 2].map((k) => h(rz, "abs", { x: 172 + k * 14, y: 35, w: 7, h: 7, r: 4, bg: "#29E3FF" }));
+    dots.forEach((d, k) => tl.to(d, { keyframes: [{ y: -5, duration: 0.18, ease: "power1.out" }, { y: 0, duration: 0.22, ease: "power1.in" }], repeat: 7 }, w("reasons") + k * 0.12));
+    const rail = h(rz, "abs", { x: 41, y: 92, w: 3, h: 216, r: 2, bg: "rgba(41,227,255,.45)", transformOrigin: "50% 0%" });
+    gsap.set(rail, { scaleY: 0 });
+    const STEPS = [["OBSERVE", w("results") - 0.05], ["COMPARE", w("step")], ["TEST", w("step", 2)]];
+    const glyph = [
+      `<path d="M2 22V12M9 22V6M16 22V14M23 22V2" stroke="#29E3FF" stroke-width="4" stroke-linecap="round" fill="none"/>`,
+      `<path d="M2 18L9 11L15 15L24 4" stroke="#29E3FF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M2 22L24 13" stroke="#A48CFF" stroke-width="2.4" stroke-dasharray="3 4" stroke-linecap="round" fill="none"/>`,
+      `<circle cx="11" cy="11" r="7.5" stroke="#29E3FF" stroke-width="3.2" fill="none"/><path d="M16.5 16.5L23 23" stroke="#29E3FF" stroke-width="3.6" stroke-linecap="round"/>`,
+    ];
+    STEPS.forEach(([lab, t], k) => {
+      const row = h(rz, "abs", { x: 30, y: 80 + k * 76, w: RW - 60, h: 64 });
+      const node = h(row, "abs", { x: 0, y: 4, w: 24, h: 24, r: 12, bg: "#0E0C2C", boxShadow: "inset 0 0 0 3.5px #29E3FF, 0 0 14px rgba(41,227,255,.7)" });
+      h(row, "abs mono", { x: 44, y: 7, fs: 19, c: "#F4F2FF", fontWeight: 600, letterSpacing: ".12em" }, lab);
+      h(row, "abs", { x: 44, y: 38, w: 250 - k * 30, h: 10, r: 5, bg: "rgba(200,195,255,.4)" });
+      h(row, "abs", { x: 44, y: 54, w: 150 + k * 20, h: 10, r: 5, bg: "rgba(200,195,255,.22)" });
+      DR.svg(row, { x: RW - 60 - 36, y: 10, w: 34, h: 34 }, `<g transform="scale(1.35)">${glyph[k]}</g>`);
+      gsap.set(row, { autoAlpha: 0, x: 40 });
+      tl.to(row, { autoAlpha: 1, x: 0, duration: 0.5, ease: "back.out(2)" }, t);
+      tl.fromTo(node, { scale: 0.2 }, { scale: 1, duration: 0.45, ease: "back.out(3)", immediateRender: false }, t + 0.05);
+      tl.to(node, { backgroundColor: "#29E3FF", duration: 0.25 }, t + 0.35);
+      if (k) tl.to(rail, { scaleY: (k * 76) / 216, duration: 0.4, ease: "power2.out" }, t - 0.2);
+      DR.cue("tick", t + 0.05, 0.16);
+    });
+    // the conclusion lands at the end of the chain
+    const tK = w("conclusion") - 0.12;
+    tl.to(rail, { scaleY: 1, duration: 0.35, ease: "power2.out" }, tK - 0.3);
+    const con = h(rz, "abs", { x: 30, y: 318, w: RW - 60, h: 136, r: 20, bg: "linear-gradient(165deg, rgba(198,255,58,.18), rgba(198,255,58,.05))", boxShadow: "inset 0 0 0 2.5px #C6FF3A, 0 0 50px -8px rgba(198,255,58,.8)" });
+    const cck = h(con, "abs", { x: 22, y: 22, w: 38, h: 38, r: 19, bg: "#C6FF3A", display: "grid", placeItems: "center" },
+      `<svg width="22" height="22" viewBox="0 0 16 16" style="position:static"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="#07061A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
+    h(con, "abs mono", { x: 76, y: 31, fs: 20, c: "#C6FF3A", fontWeight: 700, letterSpacing: ".14em" }, "CONCLUSION");
+    h(con, "abs", { x: 22, y: 82, w: RW - 60 - 44, h: 12, r: 6, bg: "rgba(244,242,255,.75)" });
+    h(con, "abs", { x: 22, y: 104, w: 250, h: 12, r: 6, bg: "rgba(244,242,255,.4)" });
+    gsap.set(con, { autoAlpha: 0, scale: 0.6, y: 24, transformOrigin: "50% 0%" });
+    tl.to(con, { autoAlpha: 1, duration: 0.12 }, tK);
+    tl.to(con, { scale: 1, y: 0, duration: 0.6, ease: "back.out(2.2)" }, tK);
+    tl.fromTo(cck, { scale: 0, rotate: -90 }, { scale: 1, rotate: 0, duration: 0.5, ease: "back.out(3)", immediateRender: false }, tK + 0.15);
+    tl.to([head, ...dots], { autoAlpha: 0.5, duration: 0.3 }, tK);
+    tl.to(rz, { boxShadow: "inset 0 0 0 2px rgba(198,255,58,.7), 0 0 80px -10px rgba(198,255,58,.6), 0 40px 60px -30px rgba(0,0,0,.9)", duration: 0.4 }, tK + 0.1);
+    camTo(tK - 0.1, 1.6, { fx: 720, fy: 540, s: 1.14, rx: 18, rz: -1 }, "power2.out");
+    DR.cue("chime", tK + 0.05, 0.2);
+    // it settles back into the conversation
+    const tBack = w("conclusion") + 1.5;
+    tl.to(RA, { x: G.CHAT.x + G.CHAT.w / 2, y: G.CHAT.y + 420, z: 30, s: 0.22, duration: 0.7, ease: "power3.in" }, tBack);
+    tl.to(rp.inner, { autoAlpha: 0, duration: 0.12, ease: "none" }, tBack + 0.6);
+    tl.to(R.chat, { keyframes: [{ boxShadow: "inset 0 0 0 3px rgba(198,255,58,.9), 0 0 50px -6px rgba(198,255,58,.7)", duration: 0.12 }, { boxShadow: "inset 0 0 0 1.5px rgba(170,160,255,.3), 0 30px 60px -20px rgba(0,0,0,.8)", duration: 0.8 }] }, tBack + 0.66);
 
-    // "The code does the calculations across the full data"
-    camTo(w("code", 2) - 0.25, 1.2, { fx: 1110, fy: 700, s: 1.2, rx: 40, rz: 0 });
-    bbOut(x, w("code", 2) + 0.2);
-    tl.to(R.runBar, { autoAlpha: 1, duration: 0.15 }, w("does") - 0.05);
-    for (let k = 1; k < 6; k++) tl.to(R.runBar, { y: k * 30, duration: 0.12, ease: "power2.out" }, w("does") + k * 0.3);
-    DR.cue("scan", w("does"), 0.18);
-    stream({ n: 24, size: 12, col: C.tang, from: [G.STORE.x + G.STORE.w / 2, G.STORE.y + G.STORE.h / 2, G.STORE.H + 10], to: [SC[0], SC[1], B.H - 10], lift: 90, period: 0.7, t0: w("calculations") - 0.2, t1: w("data", 2) + 0.4 });
-    tl.to(R.slots.map((s) => s.el), { keyframes: [{ scale: 0.82, duration: 0.1 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }], stagger: 0.04 }, w("full") - 0.2);
-    tl.to(R.store.f.top, { keyframes: [{ boxShadow: "inset 0 0 0 5px #FFE1A0, inset 0 0 80px rgba(255,170,90,.7), 0 0 120px rgba(255,138,42,1)", duration: 0.15 }, { boxShadow: "inset 0 0 0 3px #FF8A2A, inset 0 0 40px rgba(255,138,42,.35), 0 0 50px -6px rgba(255,138,42,.6)", duration: 0.9 }] }, w("full"));
-    DR.cue("shimmer", w("full") - 0.1, 0.16);
-
-    // "the AI reads the results to find patterns and gaps"
-    const card = `<div style="position:relative;width:320px;height:204px;border-radius:18px;background:linear-gradient(170deg,#262072,#15113F);box-shadow:inset 0 0 0 2px #29E3FF,0 0 50px -8px rgba(41,227,255,.8)">
-      <div style="position:absolute;left:18px;top:18px;width:110px;height:10px;border-radius:5px;background:rgba(200,195,255,.55)"></div>
-      <svg width="284" height="120" viewBox="0 0 284 120" style="position:absolute;left:18px;top:56px;overflow:visible">
-        <path class="ln" d="M0 96 L36 84 L72 88 L108 62 L132 56" fill="none" stroke="#29E3FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-        <path class="gp" d="M132 56 L190 44" fill="none" stroke="#FF3D8A" stroke-width="5" stroke-dasharray="7 8" stroke-linecap="round"/>
-        <path class="ln2" d="M190 44 L226 30 L262 18 L284 12" fill="none" stroke="#29E3FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-        <path class="tr" d="M0 100 L284 16" fill="none" stroke="#C6FF3A" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" style="opacity:0;visibility:hidden"/></svg>
-      <div class="cp" style="position:absolute;right:16px;top:12px;padding:7px 10px;border-radius:999px;font:700 13px/1 var(--f-mono);letter-spacing:.12em;color:#29E3FF;box-shadow:inset 0 0 0 1.5px #29E3FF;background:#0E0C2C;opacity:0;visibility:hidden">PATTERNS</div>
-      <div class="cg" style="position:absolute;left:150px;top:120px;padding:7px 10px;border-radius:999px;font:700 13px/1 var(--f-mono);letter-spacing:.12em;color:#FF3D8A;box-shadow:inset 0 0 0 1.5px #FF3D8A;background:#0E0C2C;opacity:0;visibility:hidden">GAPS</div></div>`;
-    const tRs = w("AI", 2) - 0.15;
-    const res = flyer(card, {}, [SC[0], SC[1], 80], [646, 720, 130], tRs + 0.3, 0.8, 120, { keep: true, s0: 0.4, s1: 1 });
-    tl.to(res.inner, { autoAlpha: 1, duration: 0.15 }, tRs);
-    camTo(tRs + 0.2, 1.4, { fx: 760, fy: 640, s: 1.28, rx: 26, rz: -4 });
-    DR.cue("swish", tRs + 0.3, 0.22);
-    const tr = res.inner.querySelector(".tr"), cp = res.inner.querySelector(".cp"), cg = res.inner.querySelector(".cg"), gp = res.inner.querySelector(".gp");
-    tl.to(tr, { autoAlpha: 1, duration: 0.3 }, w("patterns") - 0.05);
-    tl.to(cp, { autoAlpha: 1, duration: 0.25 }, w("patterns"));
-    tl.fromTo(cp, { scale: 0.5 }, { scale: 1, duration: 0.4, ease: "back.out(2.6)", immediateRender: false }, w("patterns"));
-    tl.to(gp, { attr: { "stroke-width": 8 }, duration: 0.2, yoyo: true, repeat: 3 }, w("gaps") - 0.05);
-    tl.to(cg, { autoAlpha: 1, duration: 0.25 }, w("gaps"));
-    tl.fromTo(cg, { scale: 0.5 }, { scale: 1, duration: 0.4, ease: "back.out(2.6)", immediateRender: false }, w("gaps"));
-    DR.cue("pop", w("patterns"), 0.22); DR.cue("pop", w("gaps"), 0.22);
-
-    // tail: the outside clears, the camera turns to the page
-    const tX = w("gaps") + 1.0;
-    tl.to(res.inner, { autoAlpha: 0, scale: 0.4, duration: 0.5, ease: "power2.in" }, tX + 0.2);
-    [lblF, lblS, ...nodes, ...checks].forEach((b) => bbOut(b, tX));
-    tl.to([sA, sB, badD, fw], { autoAlpha: 0, duration: 0.5 }, tX);
-    camTo(tX + 0.5, 1.8, { fx: 1110, fy: 460, s: 1.36, rx: 12, rz: 0 });
+    // tail: the camera turns to the page
+    camTo(tBack + 0.3, 1.9, { fx: 1110, fy: 460, s: 1.36, rx: 12, rz: 0 });
   }
 
   /* ================= SCENE 7: a page with no data ================= */
@@ -504,7 +616,7 @@
     camTo(w("data", 2) - 0.05, 0.9, { fx: 1150, fy: 450, s: 1.26, rx: 12, rz: 0 });
     const stamp = h(R.pageG, "abs", { x: P.w / 2 - 230, y: P.h / 2 - 84, w: 460, h: 168, r: 22, display: "grid", placeItems: "center", alignContent: "center", gap: "4px",
       bg: "rgba(10,8,34,.82)", boxShadow: "inset 0 0 0 6px #C6FF3A, 0 0 60px rgba(198,255,58,.55)" },
-      `<div style="font:800 70px/0.9 var(--f-display);letter-spacing:-0.03em;color:#C6FF3A">SIGNED OFF</div><div style="font:400 36px/1 var(--f-serif);font-style:italic;color:#F4F2FF">for a named audience</div>`);
+      `<div style="font:700 70px/0.9 var(--f-display);letter-spacing:-0.03em;color:#C6FF3A">SIGNED OFF</div><div style="font:400 34px/1 var(--f-display);letter-spacing:-0.01em;color:#F4F2FF">for a named audience</div>`);
     const tSg = w("signs") + 0.37;
     gsap.set(stamp, { autoAlpha: 0, scale: 2.8, z: 380, rotate: -16 });
     tl.to(stamp, { autoAlpha: 1, duration: 0.06 }, tSg - 0.24);
@@ -560,7 +672,7 @@
         <div class="lab chip" style="position:relative;color:#C9C4F0;font-size:18px">SCHEDULE</div></div>`, { x: 960, y: 150, z: 30 });
     bbPop(clock, T + 0.7, { from: 0.3 });
     const hh = clock.inner.querySelector(".hh"), mh = clock.inner.querySelector(".mh"), clab = clock.inner.querySelector(".lab");
-    gsap.set([hh, mh], { transformOrigin: "100px 100px" }); gsap.set(clab, { autoAlpha: 0 });
+    gsap.set([hh, mh], { svgOrigin: "100 100" }); gsap.set(clab, { autoAlpha: 0 });
     tl.to(mh, { rotate: 1080, duration: 1.9, ease: "power2.inOut" }, T + 1.1);
     tl.to(hh, { rotate: 90, duration: 1.9, ease: "power2.inOut" }, T + 1.1);
     tl.to(clab, { autoAlpha: 1, duration: 0.3 }, w("schedule"));
@@ -694,9 +806,9 @@
     const ev = h(ep, "abs", { x: 0, y: 0, w: 1920, h: 1080, bg: "#07061A", op: 0 });
     tl.to(ev, { autoAlpha: 0.55, duration: 0.6 }, tE - 0.5);
     tl.to(ev, { autoAlpha: 0, duration: 1.6, ease: "power2.out" }, tE + 0.3);
-    const tt = h(ep, "abs disp", { y: 300, fs: 232, transformStyle: "preserve-3d", letterSpacing: "-0.05em" }, "dataroom.ai");
+    const tt = h(ep, "abs disp", { y: 300, fs: 232, c: C.text, transformStyle: "preserve-3d", letterSpacing: "-0.04em" }, "dataroom.ai");
     const tch = DR.chars(tt);
-    DR.layout.push(() => { tt.style.left = 960 - tt.offsetWidth / 2 + "px"; DR.gradChars(tch); });
+    DR.layout.push(() => { tt.style.left = 960 - tt.offsetWidth / 2 + "px"; });
     tch.forEach((c, i) => gsap.set(c, { autoAlpha: 0, x: (hash(i + 1) - 0.5) * 1400, y: (hash(i + 5) - 0.5) * 700, z: -1400 + hash(i + 9) * 900, rotationY: (hash(i + 11) - 0.5) * 240, rotationX: (hash(i + 13) - 0.5) * 140 }));
     tl.to(tch, { autoAlpha: 1, duration: 0.25, stagger: 0.03, ease: "none" }, tE - 0.1);
     tl.to(tch, { x: 0, y: 0, z: 0, rotationY: 0, rotationX: 0, duration: 1.15, ease: "expo.out", stagger: 0.03 }, tE - 0.1);
@@ -705,7 +817,7 @@
     const glint = h(ep, "abs", { x: 0, y: 300, w: 1920, h: 240, overflow: "hidden" });
     const gl = h(glint, "abs", { x: -400, y: 0, w: 260, h: 240, bg: "linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent)", transform: "skewX(-20deg)" });
     tl.to(gl, { x: 2700, duration: 1.0, ease: "power2.inOut" }, w("idea") - 0.2);
-    const sub = h(ep, "abs serif", { x: 0, y: 560, w: 1920, textAlign: "center", fs: 86, c: "#F4F2FF", overflow: "hidden", lineHeight: 1.2 });
+    const sub = h(ep, "abs lite", { x: 0, y: 560, w: 1920, textAlign: "center", fs: 86, c: "#F4F2FF", overflow: "hidden", lineHeight: 1.2 });
     const sw = ["An", "early", "idea."].map((t) => h(sub, "", { display: "inline-block", padding: "0 .12em" }, t, "span"));
     gsap.set(sw, { yPercent: 170 });
     [["an", 0], ["early", 1], ["idea", 2]].forEach(([k, i]) => tl.to(sw[i], { yPercent: 0, duration: 0.7, ease: "expo.out" }, w(k) - 0.06));
@@ -713,7 +825,7 @@
     const fbs = h(fb, "disp", { display: "inline-block", fs: 60, fontWeight: 600, letterSpacing: "-0.02em", c: "#C9C4F0", padding: "0 0 .14em" }, "We would like your feedback.", "span");
     gsap.set(fbs, { yPercent: 170 });
     tl.to(fbs, { yPercent: 0, duration: 0.8, ease: "expo.out" }, w("tell") - 0.06);
-    const ul = h(ep, "abs", { y: 812, h: 8, r: 4, bg: "var(--grad)", transformOrigin: "0 50%" });
+    const ul = h(ep, "abs", { y: 812, h: 8, r: 4, bg: C.violet, transformOrigin: "0 50%" });
     DR.layout.push(() => { ul.style.width = fbs.offsetWidth + "px"; ul.style.left = 960 - fbs.offsetWidth / 2 + "px"; });
     gsap.set(ul, { scaleX: 0 });
     tl.to(ul, { scaleX: 1, duration: 0.9, ease: "expo.inOut" }, w("tell") + 0.4);

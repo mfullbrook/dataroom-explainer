@@ -1,0 +1,494 @@
+[
+ {
+  "id": "w0",
+  "text": "The",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "id": "w1",
+  "text": "AI",
+  "start": 0.24,
+  "end": 0.72
+ },
+ {
+  "id": "w2",
+  "text": "writes",
+  "start": 0.8,
+  "end": 1.12
+ },
+ {
+  "id": "w3",
+  "text": "Python",
+  "start": 1.2,
+  "end": 1.68
+ },
+ {
+  "id": "w4",
+  "text": "to",
+  "start": 1.76,
+  "end": 1.84
+ },
+ {
+  "id": "w5",
+  "text": "do",
+  "start": 1.92,
+  "end": 2.0
+ },
+ {
+  "id": "w6",
+  "text": "the",
+  "start": 2.04,
+  "end": 2.08
+ },
+ {
+  "id": "w7",
+  "text": "analysis,",
+  "start": 2.44,
+  "end": 3.2
+ },
+ {
+  "id": "w8",
+  "text": "and",
+  "start": 3.24,
+  "end": 3.28
+ },
+ {
+  "id": "w9",
+  "text": "the",
+  "start": 3.36,
+  "end": 3.44
+ },
+ {
+  "id": "w10",
+  "text": "code",
+  "start": 3.52,
+  "end": 3.76
+ },
+ {
+  "id": "w11",
+  "text": "runs",
+  "start": 3.84,
+  "end": 4.16
+ },
+ {
+  "id": "w12",
+  "text": "inside",
+  "start": 4.24,
+  "end": 4.64
+ },
+ {
+  "id": "w13",
+  "text": "the",
+  "start": 4.72,
+  "end": 4.8
+ },
+ {
+  "id": "w14",
+  "text": "room,",
+  "start": 4.96,
+  "end": 5.36
+ },
+ {
+  "id": "w15",
+  "text": "next",
+  "start": 5.44,
+  "end": 5.68
+ },
+ {
+  "id": "w16",
+  "text": "to",
+  "start": 5.72,
+  "end": 5.76
+ },
+ {
+  "id": "w17",
+  "text": "the",
+  "start": 5.84,
+  "end": 5.92
+ },
+ {
+  "id": "w18",
+  "text": "data.",
+  "start": 6.12,
+  "end": 6.96
+ },
+ {
+  "id": "w19",
+  "text": "The",
+  "start": 7.04,
+  "end": 7.12
+ },
+ {
+  "id": "w20",
+  "text": "sandbox",
+  "start": 7.4,
+  "end": 7.68
+ },
+ {
+  "id": "w21",
+  "text": "comes",
+  "start": 7.76,
+  "end": 8.0
+ },
+ {
+  "id": "w22",
+  "text": "ready",
+  "start": 8.08,
+  "end": 8.4
+ },
+ {
+  "id": "w23",
+  "text": "with",
+  "start": 8.52,
+  "end": 8.64
+ },
+ {
+  "id": "w24",
+  "text": "common",
+  "start": 8.8,
+  "end": 8.96
+ },
+ {
+  "id": "w25",
+  "text": "analytics",
+  "start": 9.04,
+  "end": 9.6
+ },
+ {
+  "id": "w26",
+  "text": "libraries:",
+  "start": 9.68,
+  "end": 10.76
+ },
+ {
+  "id": "w27",
+  "text": "NumPy,",
+  "start": 10.8,
+  "end": 11.627
+ },
+ {
+  "id": "w28",
+  "text": "pandas,",
+  "start": 11.653,
+  "end": 12.587
+ },
+ {
+  "id": "w29",
+  "text": "DuckDB,",
+  "start": 12.613,
+  "end": 13.64
+ },
+ {
+  "id": "w30",
+  "text": "PyArrow,",
+  "start": 13.68,
+  "end": 14.64
+ },
+ {
+  "id": "w31",
+  "text": "Polars",
+  "start": 14.72,
+  "end": 15.2
+ },
+ {
+  "id": "w32",
+  "text": "and",
+  "start": 15.28,
+  "end": 15.36
+ },
+ {
+  "id": "w33",
+  "text": "Dask.",
+  "start": 15.44,
+  "end": 16.44
+ },
+ {
+  "id": "w34",
+  "text": "So",
+  "start": 16.48,
+  "end": 16.56
+ },
+ {
+  "id": "w35",
+  "text": "the",
+  "start": 16.64,
+  "end": 16.72
+ },
+ {
+  "id": "w36",
+  "text": "code",
+  "start": 16.88,
+  "end": 17.04
+ },
+ {
+  "id": "w37",
+  "text": "can",
+  "start": 17.12,
+  "end": 17.2
+ },
+ {
+  "id": "w38",
+  "text": "work",
+  "start": 17.28,
+  "end": 17.52
+ },
+ {
+  "id": "w39",
+  "text": "through",
+  "start": 17.68,
+  "end": 17.84
+ },
+ {
+  "id": "w40",
+  "text": "gigabytes",
+  "start": 17.88,
+  "end": 18.4
+ },
+ {
+  "id": "w41",
+  "text": "of",
+  "start": 18.48,
+  "end": 18.56
+ },
+ {
+  "id": "w42",
+  "text": "data,",
+  "start": 18.64,
+  "end": 19.44
+ },
+ {
+  "id": "w43",
+  "text": "far",
+  "start": 19.52,
+  "end": 19.76
+ },
+ {
+  "id": "w44",
+  "text": "more",
+  "start": 19.88,
+  "end": 20.0
+ },
+ {
+  "id": "w45",
+  "text": "than",
+  "start": 20.08,
+  "end": 20.16
+ },
+ {
+  "id": "w46",
+  "text": "an",
+  "start": 20.24,
+  "end": 20.32
+ },
+ {
+  "id": "w47",
+  "text": "AI",
+  "start": 20.4,
+  "end": 20.68
+ },
+ {
+  "id": "w48",
+  "text": "could",
+  "start": 20.72,
+  "end": 20.96
+ },
+ {
+  "id": "w49",
+  "text": "ever",
+  "start": 21.04,
+  "end": 21.28
+ },
+ {
+  "id": "w50",
+  "text": "hold",
+  "start": 21.4,
+  "end": 21.52
+ },
+ {
+  "id": "w51",
+  "text": "in",
+  "start": 21.56,
+  "end": 21.6
+ },
+ {
+  "id": "w52",
+  "text": "its",
+  "start": 21.72,
+  "end": 21.84
+ },
+ {
+  "id": "w53",
+  "text": "context",
+  "start": 22.08,
+  "end": 22.32
+ },
+ {
+  "id": "w54",
+  "text": "window.",
+  "start": 22.76,
+  "end": 23.24
+ },
+ {
+  "id": "w55",
+  "text": "And",
+  "start": 23.28,
+  "end": 23.52
+ },
+ {
+  "id": "w56",
+  "text": "it",
+  "start": 23.6,
+  "end": 23.68
+ },
+ {
+  "id": "w57",
+  "text": "can",
+  "start": 23.8,
+  "end": 23.92
+ },
+ {
+  "id": "w58",
+  "text": "only",
+  "start": 24.0,
+  "end": 24.24
+ },
+ {
+  "id": "w59",
+  "text": "reach",
+  "start": 24.32,
+  "end": 24.48
+ },
+ {
+  "id": "w60",
+  "text": "a",
+  "start": 24.64,
+  "end": 24.68
+ },
+ {
+  "id": "w61",
+  "text": "short",
+  "start": 24.72,
+  "end": 24.96
+ },
+ {
+  "id": "w62",
+  "text": "list",
+  "start": 25.04,
+  "end": 25.28
+ },
+ {
+  "id": "w63",
+  "text": "of",
+  "start": 25.36,
+  "end": 25.44
+ },
+ {
+  "id": "w64",
+  "text": "approved",
+  "start": 25.72,
+  "end": 26.0
+ },
+ {
+  "id": "w65",
+  "text": "internal",
+  "start": 26.08,
+  "end": 26.56
+ },
+ {
+  "id": "w66",
+  "text": "services.",
+  "start": 26.64,
+  "end": 27.8
+ },
+ {
+  "id": "w67",
+  "text": "The",
+  "start": 27.84,
+  "end": 28.0
+ },
+ {
+  "id": "w68",
+  "text": "AI",
+  "start": 28.08,
+  "end": 28.48
+ },
+ {
+  "id": "w69",
+  "text": "then",
+  "start": 28.56,
+  "end": 28.8
+ },
+ {
+  "id": "w70",
+  "text": "reasons",
+  "start": 28.88,
+  "end": 29.36
+ },
+ {
+  "id": "w71",
+  "text": "over",
+  "start": 29.44,
+  "end": 29.6
+ },
+ {
+  "id": "w72",
+  "text": "the",
+  "start": 29.64,
+  "end": 29.68
+ },
+ {
+  "id": "w73",
+  "text": "results,",
+  "start": 30.12,
+  "end": 30.6
+ },
+ {
+  "id": "w74",
+  "text": "step",
+  "start": 30.64,
+  "end": 30.88
+ },
+ {
+  "id": "w75",
+  "text": "by",
+  "start": 31.0,
+  "end": 31.12
+ },
+ {
+  "id": "w76",
+  "text": "step,",
+  "start": 31.2,
+  "end": 31.72
+ },
+ {
+  "id": "w77",
+  "text": "to",
+  "start": 31.76,
+  "end": 31.84
+ },
+ {
+  "id": "w78",
+  "text": "arrive",
+  "start": 31.96,
+  "end": 32.24
+ },
+ {
+  "id": "w79",
+  "text": "at",
+  "start": 32.32,
+  "end": 32.4
+ },
+ {
+  "id": "w80",
+  "text": "a",
+  "start": 32.44,
+  "end": 32.48
+ },
+ {
+  "id": "w81",
+  "text": "conclusion.",
+  "start": 32.6,
+  "end": 33.84
+ }
+]

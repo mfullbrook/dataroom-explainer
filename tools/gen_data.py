@@ -1,20 +1,31 @@
-"""Build js/data.js: scene timing, global word times and caption groups, from the video project's measured timings."""
+"""Build js/data.js: scene timing, global word times and caption groups, from tools/timing.json (see vo.py)."""
 import json, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-V = ROOT.parent / "video"
-T = json.load(open(V / "tools/timing.json"))
-CW = json.load(open(V / "tools/caption_words.json"))  # script spelling, global times
+T = json.load(open(ROOT / "tools/timing.json"))
+TEXT = json.load(open(ROOT / "tools/vo_text.json"))
 TITLES = [
   ("Spreadsheets under control", "Business-critical spreadsheets are already a control problem"),
   ("A new kind of EUC", "AI tools turn a spreadsheet into an interactive HTML report"),
   ("Reports that matter", "Reports that become part of a business process need more control"),
   ("A governed room", "dataroom.ai keeps the same way of working inside a governed room"),
   ("Data, fetched as you", "Data is fetched under the user's identity and stored in the room"),
-  ("Python in the room", "Python runs inside the room, next to the data"),
+  ("Python in the room", "Python runs next to the data, and the AI reasons over the results"),
   ("A page with no data", "The page holds no data, and a data owner signs off who sees it"),
   ("Refresh, audit, feedback", "Scheduled refresh, the audit record, and a request for feedback"),
 ]
 norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
+# captions use the script's spelling, timed by the voice's word timings
+CW = []
+for sc, txt in zip(T["scenes"], TEXT):
+    asr, j = sc["words"], 0
+    for tok in txt.split():
+        target, acc, st = norm(tok), "", None
+        while j < len(asr) and len(acc) < len(target) and not (target == "finds" and acc == "find"):
+            st = asr[j]["start"] if st is None else st
+            acc += norm(asr[j]["text"]); en = asr[j]["end"]; j += 1
+        assert acc == target or (target == "finds" and acc == "find"), (sc["scene"], tok, acc)
+        CW.append({"text": tok, "start": sc["start"] + st, "end": sc["start"] + en})
+    assert j == len(asr), sc["scene"]
 scenes = []
 for s, (title, sub) in zip(T["scenes"], TITLES):
     st = s["start"]

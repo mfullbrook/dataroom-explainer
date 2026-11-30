@@ -1,0 +1,236 @@
+[
+  {
+    "id": "w0",
+    "text": "The",
+    "start": 0,
+    "end": 0.24
+  },
+  {
+    "id": "w1",
+    "text": "result",
+    "start": 0.24,
+    "end": 0.56
+  },
+  {
+    "id": "w2",
+    "text": "is",
+    "start": 0.64,
+    "end": 0.8
+  },
+  {
+    "id": "w3",
+    "text": "a",
+    "start": 0.8,
+    "end": 0.96
+  },
+  {
+    "id": "w4",
+    "text": "hosted",
+    "start": 0.96,
+    "end": 1.6
+  },
+  {
+    "id": "w5",
+    "text": "page",
+    "start": 1.6,
+    "end": 2
+  },
+  {
+    "id": "w6",
+    "text": "with",
+    "start": 2,
+    "end": 2.24
+  },
+  {
+    "id": "w7",
+    "text": "no",
+    "start": 2.24,
+    "end": 2.48
+  },
+  {
+    "id": "w8",
+    "text": "data",
+    "start": 2.48,
+    "end": 2.96
+  },
+  {
+    "id": "w9",
+    "text": "inside",
+    "start": 2.96,
+    "end": 3.44
+  },
+  {
+    "id": "w10",
+    "text": "it.",
+    "start": 3.44,
+    "end": 3.92
+  },
+  {
+    "id": "w11",
+    "text": "It",
+    "start": 3.92,
+    "end": 4.08
+  },
+  {
+    "id": "w12",
+    "text": "reads",
+    "start": 4.08,
+    "end": 4.56
+  },
+  {
+    "id": "w13",
+    "text": "the",
+    "start": 4.56,
+    "end": 4.72
+  },
+  {
+    "id": "w14",
+    "text": "computed",
+    "start": 4.72,
+    "end": 5.36
+  },
+  {
+    "id": "w15",
+    "text": "results",
+    "start": 5.36,
+    "end": 5.84
+  },
+  {
+    "id": "w16",
+    "text": "each",
+    "start": 5.84,
+    "end": 6.24
+  },
+  {
+    "id": "w17",
+    "text": "time",
+    "start": 6.24,
+    "end": 6.48
+  },
+  {
+    "id": "w18",
+    "text": "someone",
+    "start": 6.48,
+    "end": 6.88
+  },
+  {
+    "id": "w19",
+    "text": "opens",
+    "start": 6.88,
+    "end": 7.36
+  },
+  {
+    "id": "w20",
+    "text": "it.",
+    "start": 7.36,
+    "end": 7.84
+  },
+  {
+    "id": "w21",
+    "text": "Before",
+    "start": 7.84,
+    "end": 8.32
+  },
+  {
+    "id": "w22",
+    "text": "anyone",
+    "start": 8.32,
+    "end": 8.72
+  },
+  {
+    "id": "w23",
+    "text": "else",
+    "start": 8.72,
+    "end": 9.12
+  },
+  {
+    "id": "w24",
+    "text": "sees",
+    "start": 9.12,
+    "end": 9.36
+  },
+  {
+    "id": "w25",
+    "text": "it,",
+    "start": 9.36,
+    "end": 9.76
+  },
+  {
+    "id": "w26",
+    "text": "the",
+    "start": 9.76,
+    "end": 9.92
+  },
+  {
+    "id": "w27",
+    "text": "data",
+    "start": 9.92,
+    "end": 10.32
+  },
+  {
+    "id": "w28",
+    "text": "owner",
+    "start": 10.32,
+    "end": 10.8
+  },
+  {
+    "id": "w29",
+    "text": "signs",
+    "start": 10.8,
+    "end": 11.2
+  },
+  {
+    "id": "w30",
+    "text": "off",
+    "start": 11.2,
+    "end": 11.44
+  },
+  {
+    "id": "w31",
+    "text": "what",
+    "start": 11.44,
+    "end": 11.6
+  },
+  {
+    "id": "w32",
+    "text": "it",
+    "start": 11.6,
+    "end": 11.76
+  },
+  {
+    "id": "w33",
+    "text": "shows",
+    "start": 11.76,
+    "end": 12.16
+  },
+  {
+    "id": "w34",
+    "text": "and",
+    "start": 12.16,
+    "end": 12.4
+  },
+  {
+    "id": "w35",
+    "text": "who",
+    "start": 12.4,
+    "end": 12.72
+  },
+  {
+    "id": "w36",
+    "text": "it",
+    "start": 12.72,
+    "end": 12.88
+  },
+  {
+    "id": "w37",
+    "text": "is",
+    "start": 12.88,
+    "end": 13.2
+  },
+  {
+    "id": "w38",
+    "text": "for.",
+    "start": 13.2,
+    "end": 13.68
+  }
+]

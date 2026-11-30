@@ -5,16 +5,28 @@ Chapters, scrubbing (bar, keys, mouse wheel over the picture), captions and a li
 
 - `index.html` page, player chrome and styles · `js/core.js` timing, helpers, camera rig, background
 - `js/s1-3.js` scenes 1–3 · `js/room.js` the shared 3D room · `js/s4-8.js` scenes 4–8 · `js/player.js` controls
-- `js/data.js` scene timing, word times and caption groups (from `../video/tools`), built by `tools/gen_data.py`
+- `js/logos.js` the analytics library marks shown in scene 6
+- `js/data.js` scene timing, word times and caption groups, built by `tools/gen_data.py` from `tools/timing.json`
+- `media/` sources: voiceover per scene (`vo/`, with word timings in `vo/words/`), the music bed, sound effects
+- `audio/mix.mp3` the one file the page plays
 
-Rebuild audio after changing any `DR.cue(...)`:
+## Voiceover (ElevenLabs only)
+Script text is in `tools/vo_text.json` (pronunciation overrides, if ever needed, in `tools/vo_spoken.json`).
+The key is read from `../.env` and never printed.
+1. `python3 tools/vo.py tts 6` regenerates a scene (voice `TYKLc7ViOIGE13dSZYlK`, `eleven_v4`) with word timings
+2. `python3 tools/vo.py timing` rebuilds the scene slots, then `python3 tools/gen_data.py`
+3. Rebuild the audio (below). If a scene's length changes, add a music jump in `BED_JUMPS` in `tools/mix.py`
+   so the bed still covers the running time (lengths there are whole musical loops).
+
+## Audio
+After changing timing or any `DR.cue(...)`:
 1. `node tools/shoot.mjs <outdir> 1` then copy `<outdir>/cues.json` to `tools/cues.json`
-2. `python3 tools/mix.py` (voiceover and music from `../video/assets`, effects from `audio/sfx` and `../video/assets/sfx/norm`)
+2. `python3 tools/mix.py` (voiceover at its offsets, the extended music bed, effects at `SFX_GAIN`, loudness −15 LUFS)
 
 QA stills: `node tools/shoot.mjs <outdir> 12.5,40,95` (renders exact times in still mode).
 Serve locally with seeking support: `node tools/serve.mjs <host> 3005`.
 Artifact copy: `python3 tools/build_artifact.py` writes `dist/index.html` (no document skeleton).
 
 ## Deploy
-Static site, no build step. Vercel serves `index.html`, `js/` and `audio/mix.mp3`; `.vercelignore` keeps `tools/` and source audio off the site.
-`vercel --prod` from this folder. The audio tools read the voiceover and music from the sibling `../video` project, which is not in this repo.
+Static site, no build step. Vercel serves `index.html`, `js/` and `audio/mix.mp3`; `.vercelignore` keeps `tools/`,
+`media/` and other sources off the site. `vercel --prod` from this folder.
